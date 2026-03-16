@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'shared',
     'users',
     'words',
+    'classrooms',
 ]
 
 MIDDLEWARE = [
