@@ -2,6 +2,13 @@ from django.db import models
 from users.models import User
 from shared.models import BaseModel
 
+
+class Topic(models.Model):
+    name = models.CharField(max_length=50)
+
+    def __str__(self):
+        return self.name
+
 class Word(BaseModel):
 
     class PartsOfSpeech(models.TextChoices):
@@ -27,6 +34,7 @@ class Word(BaseModel):
     def __str__(self):
         return f"{self.word}-{self.translation}"
 
+
 class UserWord(BaseModel):
 
     class Status(models.TextChoices):
@@ -37,4 +45,4 @@ class UserWord(BaseModel):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='words')
     word = models.ForeignKey(Word, on_delete=models.CASCADE, related_name='active_users')
     status = models.CharField(max_length=1, choices=Status, default=Status.NEW)
-    
+    topics = models.ManyToManyField(Topic, related_name='words')
